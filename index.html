@@ -1,3 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>HellsVow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #070707;
+      color: #e3dac9; /* Bone white */
+      caret-color: #e3dac9;
+      font-family: Georgia, serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px 92px;
+      text-align: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+    /* Subtle dark vignette so the edges sink into the void */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      box-shadow: inset 0 0 130px rgba(0, 0, 0, 0.88);
+    }
+    .container {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .logo {
+      width: 190px;
+      max-width: 55vw;
+      height: auto;
+      margin-bottom: 36px;
+    }
+    .deny {
+      font-family: 'UnifrakturMaguntia', cursive;
+      font-size: clamp(1.7rem, 5vw, 2.2rem);
+      line-height: 1.35;
+      color: #e3dac9;
+      margin-bottom: 28px;
+      letter-spacing: 0.5px;
+      width: 100%;
+    }
+    .fields {
+      width: 100%;
+    }
+    form {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .field {
+      width: 100%;
+      text-align: left;
+    }
+    label {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #8a8378;
+      margin-bottom: 6px;
+    }
+    input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #3a3835;
+      color: #e3dac9;
+      font-size: 1rem;
+      padding: 8px 0;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:-webkit-autofill,
+    input:-webkit-autofill:focus {
+      -webkit-text-fill-color: #e3dac9;
+      -webkit-box-shadow: 0 0 0 1000px #070707 inset;
+      transition: background-color 5000s ease-in-out 0s;
+    }
+    input:focus,
+    input[aria-invalid="true"] {
+      border-bottom-color: #8a1c1c;
+    }
+    button {
+      margin-top: 12px;
+      width: 100%;
+      padding: 14px;
+      background: transparent;
+      color: #e3dac9;
+      border: 1px solid #8a1c1c; /* Brand red accent */
+      border-radius: 4px;
+      font-family: Georgia, serif;
+      font-size: 0.95rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s, opacity 0.2s;
+    }
+    button:hover:not(:disabled) {
+      background-color: #8a1c1c;
+      color: #e3dac9;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .fs-error {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: #c93b3b;
+      letter-spacing: 0.5px;
+    }
+    .fs-form-error {
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+      color: #c93b3b;
+    }
+    .fs-success {
+      font-family: 'UnifrakturMaguntia', cursive;
+      font-size: 1.8rem;
+      color: #e3dac9;
+      margin-bottom: 16px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(138, 28, 28, 0.45);
+    }
+    .fs-success:empty,
+    .fs-form-error:empty,
+    .fs-error:empty {
+      display: none;
+    }
+    .ledger-slot {
+      margin-top: 22px;
+      font-size: 0.78rem;
+      letter-spacing: 3px;
+      color: rgba(227, 218, 201, 0.38);
+    }
+    .footer {
+      margin-top: 14px;
+      font-size: 0.78rem;
+      letter-spacing: 1px;
+      color: #5c5852;
+    }
+
+    /* skull starts massive, settles slowly into its slot */
+    .mark {
+      transform-origin: center;
+      will-change: transform, opacity, filter;
+      animation:
+        shrink 2.0s cubic-bezier(.16, 1, .3, 1) .15s both,
+        emberBreath 28s ease-in-out 3.5s infinite;
+    }
+    @keyframes shrink {
+      from { transform: scale(2.8); opacity: 0; }
+      45%  { opacity: 1; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+    @keyframes emberBreath {
+      0%, 100% { filter: drop-shadow(0 0 6px rgba(180, 28, 28, 0.08)); }
+      50%      { filter: drop-shadow(0 0 14px rgba(200, 32, 32, 0.18)); }
+      75%      { filter: drop-shadow(0 0 9px rgba(180, 28, 28, 0.11)); }
+    }
+
+    /* stagger the creed, inputs, and PLEAD button to finish at 5.0s */
+    .deny   { animation: rise 1.2s cubic-bezier(.22, 1, .36, 1) 2.2s both; }
+    .fields { animation: rise 1.2s cubic-bezier(.22, 1, .36, 1) 3.0s both; }
+    .btn    { animation: rise 1.2s cubic-bezier(.22, 1, .36, 1) 3.8s both; }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* returning visitors get the fast cut */
+    .quick .mark        { animation-duration: .6s, 28s; animation-delay: 0s, 1s; }
+    .quick .deny        { animation-duration: .6s; animation-delay: .35s; }
+    .quick .fields      { animation-duration: .6s; animation-delay: .65s; }
+    .quick .btn         { animation-duration: .6s; animation-delay: .9s; }
+    .quick .fracture-bg { animation-duration: 1.8s; animation-delay: 1.1s; }
+
+    /* Nearly ghosted fractured tally / oath strokes behind the mark */
+    .fracture-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      animation: ledgerFade 6.5s ease 5.0s forwards;
+    }
+    .stroke {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(227, 218, 201, 0.06) 20%,
+        rgba(227, 218, 201, 0.06) 45%,
+        transparent 45%,
+        transparent 54%,
+        rgba(180, 28, 28, 0.11) 54%,
+        rgba(227, 218, 201, 0.05) 82%,
+        transparent 100%
+      );
+      width: 1px;
+      height: min(64vh, 480px);
+    }
+    .stroke.a {
+      transform: translate(-50%, -50%) translateX(-22px) rotate(-1.5deg);
+    }
+    .stroke.b {
+      height: min(50vh, 380px);
+      transform: translate(-50%, -50%) translateX(30px) translateY(16px) rotate(1deg);
+      opacity: 0.55;
+    }
+    .stroke.c {
+      width: min(32vw, 210px);
+      height: 1px;
+      background: linear-gradient(
+        to right,
+        transparent 0%,
+        rgba(227, 218, 201, 0.045) 35%,
+        rgba(180, 28, 28, 0.09) 52%,
+        transparent 100%
+      );
+      transform: translate(-50%, -50%) translateY(-110px) rotate(-0.8deg);
+    }
+    @keyframes ledgerFade {
+      to { opacity: 0.65; }
+    }
+
+    /* "Nothing" crimson glow flash */
+    .deny-nothing {
+      display: inline-block;
+      animation: nothingGlow 1.9s ease 2.35s forwards;
+    }
+    @keyframes nothingGlow {
+      0%   { color: inherit; text-shadow: none; }
+      30%  { color: #d93838; text-shadow: 0 0 14px rgba(217, 56, 56, 0.65); }
+      100% { color: inherit; text-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="fracture-bg" aria-hidden="true">
+    <div class="stroke a"></div>
+    <div class="stroke b"></div>
+    <div class="stroke c"></div>
+  </div>
+
+  <div class="container">
+    <!-- Make sure your transparent logo image is named logo.png in the same folder -->
+    <img src="logo.png" alt="HellsVow" class="logo mark" />
+
+    <p class="deny">
+      <span class="deny-nothing">Nothing</span> is for sale.<br />
+    </p>
+
+    <div data-fs-success class="fs-success"></div>
+    <div data-fs-error class="fs-form-error"></div>
+
+    <div class="fields">
+      <form id="vow-form">
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" data-fs-field required />
+          <span data-fs-error="email" class="fs-error"></span>
+        </div>
+        <div class="field">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" data-fs-field required />
+          <span data-fs-error="phone" class="fs-error"></span>
+        </div>
+        <button type="submit" class="btn" data-fs-submit-btn>PLEAD</button>
+      </form>
+    </div>
+
+    <div class="ledger-slot">— / 50</div>
+    <div class="footer">HellsVow.com</div>
+  </div>
+
   <script>
     window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
     formspree('initForm', { formElement: '#vow-form', formId: 'meakvpjp' });
@@ -14,3 +313,13 @@
       });
     }
   </script>
+  <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+  <script>
+    if (localStorage.getItem('hv_seen')) {
+      document.body.classList.add('quick');
+    } else {
+      localStorage.setItem('hv_seen', '1');
+    }
+  </script>
+</body>
+</html>

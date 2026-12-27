@@ -166,9 +166,9 @@
 <body>
   <div class="container">
     <!-- Make sure your transparent logo image is named logo.png in the same folder -->
-    <img src="logo.png" alt="HellsVow" class="logo" />
+    <img src="logo.png" alt="HellsVow" class="logo mark" />
 
-    <p class="copy">
+    <p class="deny">
       Nothing is for sale.<br />
     
     </p>
@@ -176,6 +176,7 @@
     <div data-fs-success class="fs-success"></div>
     <div data-fs-error class="fs-form-error"></div>
 
+  <div class="fields">  
     <form id="vow-form">
       <div class="field">
         <label for="email">Email</label>
@@ -187,8 +188,8 @@
         <input type="tel" id="phone" name="phone" data-fs-field required />
         <span data-fs-error="phone" class="fs-error"></span>
       </div>
-      <button type="submit" data-fs-submit-btn>PLEAD</button>
-    </form>
+      <button type="submit" class="btn" data-fs-submit-btn>PLEAD</button>
+    </form></div>
 
     <div class="footer">HellsVow.com</div>
   </div>
@@ -198,5 +199,12 @@
     formspree('initForm', { formElement: '#vow-form', formId: 'meakvpjp' });
   </script>
   <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+<script>
+  if (localStorage.getItem('hv_seen')) {
+    document.body.classList.add('quick');
+  } else {
+    localStorage.setItem('hv_seen', '1');
+  }
+</script>
 </body>
 </html>

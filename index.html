@@ -31,7 +31,7 @@
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 2;
+      z-index: 1;
       opacity: 0.1;
       mix-blend-mode: overlay;
       background-image: radial-gradient(rgba(227, 218, 201, 0.55) 0.5px, transparent 0.5px);
@@ -44,21 +44,21 @@
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 4;
-      box-shadow: inset 0 0 135px rgba(0, 0, 0, 0.9);
+      z-index: 2;
+      box-shadow: inset 0 0 110px rgba(0, 0, 0, 0.85);
     }
 
-    /* Unmistakable unclosed seal ring behind the skull */
+    /* Unclosed seal ring — sized & layered above the vignette so it's clearly visible */
     .seal-ring {
       position: fixed;
       top: 50%;
       left: 50%;
-      width: min(110vw, 660px);
-      height: min(110vw, 660px);
+      width: min(92vw, 560px);
+      height: min(92vw, 560px);
       transform: translate(-50%, -50%);
       pointer-events: none;
-      z-index: 1;
-      opacity: 0.65;
+      z-index: 3;
+      opacity: 0.78;
     }
     .seal-ring svg {
       width: 100%;
@@ -85,7 +85,7 @@
 
     .container {
       position: relative;
-      z-index: 3;
+      z-index: 4;
       width: 100%;
       max-width: 420px;
       display: flex;
@@ -112,7 +112,7 @@
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 22px;
     }
     .field {
       width: 100%;
@@ -126,7 +126,8 @@
       color: #8a8378;
       margin-bottom: 6px;
     }
-    input {
+    input[type="email"],
+    input[type="tel"] {
       width: 100%;
       background: transparent;
       border: none;
@@ -147,8 +148,57 @@
     input[aria-invalid="true"] {
       border-bottom-color: #8a1c1c;
     }
+
+    /* SMS consent checkbox */
+    .consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      text-align: left;
+      margin-top: 2px;
+    }
+    .consent input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      flex-shrink: 0;
+      width: 14px;
+      height: 14px;
+      margin-top: 2px;
+      background: transparent;
+      border: 1px solid #5c5852;
+      border-radius: 2px;
+      cursor: pointer;
+      position: relative;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+    .consent input[type="checkbox"]:checked {
+      background-color: #8a1c1c;
+      border-color: #8a1c1c;
+    }
+    .consent input[type="checkbox"]:checked::after {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 1px;
+      width: 4px;
+      height: 8px;
+      border: solid #e3dac9;
+      border-width: 0 1.5px 1.5px 0;
+      transform: rotate(45deg);
+    }
+    .consent label {
+      font-family: Georgia, serif;
+      font-size: 0.68rem;
+      line-height: 1.45;
+      letter-spacing: 0.2px;
+      text-transform: none;
+      color: #6f6a63;
+      margin-bottom: 0;
+      cursor: pointer;
+    }
+
     button {
-      margin-top: 12px;
+      margin-top: 8px;
       width: 100%;
       padding: 14px;
       background: transparent;
@@ -273,7 +323,7 @@
       <!-- Unclosed perimeter ring with a single deliberate break -->
       <path
         d="M 332 24 A 276 276 0 1 1 268 24"
-        stroke="rgba(227, 218, 201, 0.72)"
+        stroke="rgba(227, 218, 201, 0.55)"
         stroke-width="2"
         stroke-linecap="square"
       />
@@ -308,6 +358,14 @@
           <input type="tel" id="phone" name="phone" data-fs-field required />
           <span data-fs-error="phone" class="fs-error"></span>
         </div>
+
+        <div class="consent">
+          <input type="checkbox" id="sms-consent" name="sms_consent" value="yes" data-fs-field required />
+          <label for="sms-consent">
+            I agree to receive recurring automated text messages from HellsVow at the number provided. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase.
+          </label>
+        </div>
+
         <button type="submit" class="btn" data-fs-submit-btn>PLEAD</button>
       </form>
     </div>

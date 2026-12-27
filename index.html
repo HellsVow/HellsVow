@@ -189,21 +189,21 @@
       to   { opacity: 1; transform: translateY(0); }
     }
 
-    /* returning visitors get the fast cut */
-    .quick .mark        { animation-duration: .6s, 28s; animation-delay: 0s, 1s; }
-    .quick .deny        { animation-duration: .6s; animation-delay: .35s; }
-    .quick .fields      { animation-duration: .6s; animation-delay: .65s; }
-    .quick .btn         { animation-duration: .6s; animation-delay: .9s; }
-    .quick .fracture-bg { animation-duration: 1.8s; animation-delay: 1.1s; }
+    /* returning visitors: slower, more measured cadence */
+    .quick .mark        { animation-duration: 1.4s, 28s; animation-delay: 0s, 1.6s; }
+    .quick .deny        { animation-duration: 1.1s; animation-delay: 0.9s; }
+    .quick .fields      { animation-duration: 1.1s; animation-delay: 1.55s; }
+    .quick .btn         { animation-duration: 1.1s; animation-delay: 2.2s; }
+    .quick .fracture-bg { animation-duration: 3.4s; animation-delay: 1.4s; }
 
-    /* Nearly ghosted fractured tally / oath strokes behind the mark */
+    /* Fractured tally / oath strokes behind the mark (visible, restrained) */
     .fracture-bg {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 0;
+      z-index: 1;
       opacity: 0;
-      animation: ledgerFade 6.5s ease 5.0s forwards;
+      animation: ledgerFade 5.5s ease 3.2s forwards;
     }
     .stroke {
       position: absolute;
@@ -212,39 +212,39 @@
       background: linear-gradient(
         to bottom,
         transparent 0%,
-        rgba(227, 218, 201, 0.06) 20%,
-        rgba(227, 218, 201, 0.06) 45%,
+        rgba(227, 218, 201, 0.18) 18%,
+        rgba(227, 218, 201, 0.18) 45%,
         transparent 45%,
         transparent 54%,
-        rgba(180, 28, 28, 0.11) 54%,
-        rgba(227, 218, 201, 0.05) 82%,
+        rgba(200, 32, 32, 0.28) 54%,
+        rgba(227, 218, 201, 0.15) 82%,
         transparent 100%
       );
       width: 1px;
-      height: min(64vh, 480px);
+      height: min(68vh, 520px);
     }
     .stroke.a {
-      transform: translate(-50%, -50%) translateX(-22px) rotate(-1.5deg);
+      transform: translate(-50%, -50%) translateX(-24px) rotate(-1.5deg);
     }
     .stroke.b {
-      height: min(50vh, 380px);
-      transform: translate(-50%, -50%) translateX(30px) translateY(16px) rotate(1deg);
-      opacity: 0.55;
+      height: min(54vh, 410px);
+      transform: translate(-50%, -50%) translateX(32px) translateY(16px) rotate(1deg);
+      opacity: 0.75;
     }
     .stroke.c {
-      width: min(32vw, 210px);
+      width: min(40vw, 250px);
       height: 1px;
       background: linear-gradient(
         to right,
         transparent 0%,
-        rgba(227, 218, 201, 0.045) 35%,
-        rgba(180, 28, 28, 0.09) 52%,
+        rgba(227, 218, 201, 0.14) 35%,
+        rgba(200, 32, 32, 0.24) 52%,
         transparent 100%
       );
       transform: translate(-50%, -50%) translateY(-110px) rotate(-0.8deg);
     }
     @keyframes ledgerFade {
-      to { opacity: 0.65; }
+      to { opacity: 1; }
     }
 
     /* "Nothing" crimson glow flash */
